@@ -1,0 +1,99 @@
+class Solution {
+  public:
+    long long minTime(long long a, long long b, long long d, long long l, long long r) {
+        const long long MOD = 1000000007LL;
+        const long long INV2 = (MOD + 1) / 2;
+        long long g = a - b;
+        long long C = a + b;
+        auto norm_time = [&](long long target) -> long long {
+            if (target <= 0) return 0;
+            if (target <= a) return target;
+            long long k = (target - a + g - 1) / g;
+            if (k < 0) k = 0;
+            long long rem = target - k * g;
+            if (rem < 0) rem = 0;
+            if (rem > a) rem = a;
+            return k * C + rem;
+        };
+        auto sum_range_arith = [&](long long L, long long R) -> long long {
+            if (L > R) return 0;
+            long long cnt = (R - L + 1) % MOD;
+            long long s = ((L % MOD) + (R % MOD)) % MOD;
+            return cnt * s % MOD * INV2 % MOD;
+        };
+        auto prefix_jump_time = [&](long long M) -> long long {
+            if (M <= 0) return 0;
+            long long total = M % MOD;
+            long long r1 = min(M, a);
+            total = (total + sum_range_arith(1, r1)) % MOD;
+            if (M <= a) return total;
+
+            long long max_k = (M - a + g - 1) / g;
+            long long full_k = max(0LL, max_k - 1);
+            if (full_k > 0) {
+                long long sk = (full_k % MOD) * ((full_k + 1) % MOD) % MOD * INV2 % MOD;
+                long long const_per_block = ((g % MOD) * (((C - g) % MOD + MOD) % MOD)) % MOD;
+                total = (total + const_per_block * sk) % MOD;
+
+                long long sk_prev = ((full_k - 1) % MOD) * (full_k % MOD) % MOD * INV2 % MOD;
+                long long sum_Sk = (((full_k % MOD) * ((a + 1) % MOD)) % MOD + ((g % MOD) * sk_prev) % MOD) % MOD;
+                long long per_block_x_offset = ((g % MOD) * (((g - 1) % MOD) * INV2 % MOD)) % MOD;
+                long long total_x_full = (((g % MOD) * sum_Sk) % MOD + ((full_k % MOD) * per_block_x_offset) % MOD) % MOD;
+                total = (total + total_x_full) % MOD;
+            }
+
+            long long k = max_k;
+            long long start_x = (k - 1) * g + a + 1;
+            long long end_x = M;
+            if (start_x <= end_x) {
+                long long cnt = end_x - start_x + 1;
+                long long offset_part = ((cnt % MOD) * (((k % MOD) * (((C - g) % MOD + MOD) % MOD)) % MOD)) % MOD;
+                long long sum_x_part = sum_range_arith(start_x, end_x);
+                total = (total + offset_part + sum_x_part) % MOD;
+            }
+
+            return total;
+        };
+
+        long long t_norm = norm_time(d);
+
+        auto jump_time_for_j = [&](long long j) -> long long {
+            long long need = d - j;
+            if (need <= 0) return 1;
+            return norm_time(need) + 1;
+        };
+
+        long long lo = l, hi = r, j_cut = r + 1;
+        while (lo <= hi) {
+            long long mid = lo + (hi - lo) / 2;
+            if (jump_time_for_j(mid) <= t_norm) {
+                j_cut = mid;
+                hi = mid - 1;
+            } else {
+                lo = mid + 1;
+            }
+        }
+
+        long long ans = 0;
+        if (l <= j_cut - 1) {
+            long long cnt_norm = (j_cut - l) % MOD;
+            ans = (ans + cnt_norm * (t_norm % MOD)) % MOD;
+        }
+
+        if (j_cut <= r) {
+            long long zero_j_start = max(j_cut, d);
+            if (zero_j_start <= r) {
+                ans = (ans + (r - zero_j_start + 1) % MOD) % MOD;
+            }
+            long long valid_r = min(r, d - 1);
+            if (j_cut <= valid_r) {
+                long long hi_x = d - j_cut;
+                long long lo_x = d - valid_r;
+                long long range_sum = (prefix_jump_time(hi_x) - prefix_jump_time(lo_x - 1) + MOD) % MOD;
+                ans = (ans + range_sum) % MOD;
+            }
+        }
+
+        return ans % MOD;
+    }
+};
