@@ -135,3 +135,4 @@ Each solution is organized systematically inside its respective problem folder/f
 | **Day 136** | [Longest Subarray Sum Divisible by K](https://www.geeksforgeeks.org/problems/longest-subarray-with-sum-divisible-by-k1259/1) | 🟡 Medium | [View Code](./Longest%20Subarray%20Sum%20Divisible%20by%20K) | Nov 22, 2026 |
 | **Day 137** | [Character at Position in Infinite String](https://www.geeksforgeeks.org/problems/the-infinite-string1049/1) |🟡 Medium   | [View Code](./Character%20at%20Position%20in%20Infinite%20String) | Nov 23, 2026 |
 | **Day 138** | [Two Pairs with Same Sum](https://www.geeksforgeeks.org/problems/satisfy-the-equation5847/1) | 🟡 Medium | [View Code](./Two%20Pairs%20with%20Same%20Sum) | Nov 24, 2026 |
+| **Day 139** | [Geek's Destination with Special Jump](https://www.geeksforgeeks.org/problems/geek-and-her-destination--145724/1) | 🔴 Hard | [View Code](./Geek's%20Destination%20with%20Special%20Jump) | Nov 25, 2026 |
