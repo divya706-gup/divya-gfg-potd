@@ -1,0 +1,11 @@
+class Solution {
+  public:
+    int countEdges(vector<vector<int>> &adj) {
+      // code here
+      long long degreeSum = 0;
+      for (const auto &neighbors : adj) {
+        degreeSum += neighbors.size();
+      }
+      return static_cast<int>(degreeSum / 2);
+    }
+};
