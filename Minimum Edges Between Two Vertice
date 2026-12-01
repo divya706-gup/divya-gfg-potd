@@ -1,0 +1,29 @@
+
+class Solution {
+  public:
+    int minEdges(vector<vector<int>> &adj, int u, int v) {
+      if (u == v){
+        return 0;
+      }
+      int n = adj.size();
+      vector<bool> visited(n, false);
+      queue<pair<int, int>> q; 
+      visited[u] = true;
+      q.push({u, 0});
+      while (!q.empty()) {
+        auto [curr, dist] = q.front();
+        q.pop();
+        for (int neighbor : adj[curr]) {
+          if (neighbor == v) {
+            return dist + 1;
+          }
+          if (!visited[neighbor]) {
+            visited[neighbor] = true;
+            q.push({neighbor, dist + 1});
+          }
+        }
+      }
+
+      return -1; 
+    }
+};
