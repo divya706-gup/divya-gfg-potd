@@ -1,0 +1,22 @@
+class Solution {
+public:
+    long long dfs(int curr, int dest, const vector<vector<int>>& adj, vector<long long>& memo) {
+        const long long MOD = 1000000007LL;
+        if (curr == dest) {
+            return 1LL;
+        }
+        if (memo[curr] != -1LL) {
+            return memo[curr];
+        }
+        long long total = 0LL;
+        for (int nxt : adj[curr]) {
+            total = (total + dfs(nxt, dest, adj, memo)) % MOD;
+        }
+        return memo[curr] = total;
+    }
+    int countPaths(vector<vector<int>>& adj, int u, int v) {
+        int n = static_cast<int>(adj.size());
+        vector<long long> memo(n, -1LL);
+        return static_cast<int>(dfs(u, v, adj, memo));
+    }
+};
