@@ -138,3 +138,4 @@ Each solution is organized systematically inside its respective problem folder/f
 | **Day 139** | [Geek's Destination with Special Jump](https://www.geeksforgeeks.org/problems/geek-and-her-destination--145724/1) | 🔴 Hard | [View Code](./Geek's%20Destination%20with%20Special%20Jump) | Nov 25, 2026 |
 | **Day 140** | [Range Vowel Count Queries](https://www.geeksforgeeks.org/problems/range-vowel-count-queries/1) | 🟡 Medium | [View Code](./Range%20Vowel%20Count%20Queries) | Nov 26, 2026 |
 | **Day 141** | [Count Edges in Graph](https://www.geeksforgeeks.org/problems/count-edges-in-an-undirected-graph/1) | 🟢 Easy | [View Code](./Count%20Edges%20in%20Graph) | Nov 27, 2026 |
+| **Day 142** | [Path Exists Between Two Vertices](https://www.geeksforgeeks.org/problems/path-exists/1) | 🟢 Easy | [View Code](./Path%20Exists%20Between%20Two%20Vertices) | Nov 28, 2026 |
