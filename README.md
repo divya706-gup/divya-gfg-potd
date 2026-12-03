@@ -143,3 +143,4 @@ Each solution is organized systematically inside its respective problem folder/f
 | **Day 144** | [Count Paths Between Two Vertices](https://www.geeksforgeeks.org/problems/count-the-paths4332/1) | 🟡 Medium | [View Code](./Count%20Paths%20Between%20Two%20Vertices) | Nov 30, 2026 |
 | **Day 145** | [Undirected Graph Cycle](https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1) | 🟡 Medium | [View Code](./Undirected%20Graph%20Cycle) | Dec 01, 2026 |
 | **Day 146** | [Bipartite Graph](https://www.geeksforgeeks.org/problems/bipartite-graph/1) | 🟡 Medium | [View Code](./Bipartite%20Graph) | Dec 02, 2026 |
+| **Day 147** | [M-Coloring Problem](https://www.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1) | 🟡 Medium | [View Code](./M-Coloring%20Problem) | Dec 03, 2026 |
