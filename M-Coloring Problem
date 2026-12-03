@@ -1,0 +1,42 @@
+class Solution {
+  public:
+    bool isSafe(int node, int col, const vector<int> &color,
+                const vector<vector<int>> &adj) {
+      for (int neighbor : adj[node]) {
+        if (color[neighbor] == col) {
+          return false;
+        }
+      }
+      return true;
+    }
+    bool solve(int node, int n, int m, vector<int> &color,
+               const vector<vector<int>> &adj) {
+      if (node == n) {
+        return true;
+      }
+
+      for (int col = 1; col <= m; ++col) {
+        if (isSafe(node, col, color, adj)) {
+          color[node] = col;
+          if (solve(node + 1, n, m, color, adj)) {
+            return true;
+          }
+          color[node] = 0; 
+        }
+      }
+
+      return false;
+    }
+    bool graphColoring(vector<vector<int>> &adj, int m) {
+      // code here
+      int n = adj.size();
+      if (n == 0) {
+        return true;
+      }
+      if (m <= 0) {
+        return false;
+      }
+      vector<int> color(n, 0);
+      return solve(0, n, m, color, adj);
+    }
+};
