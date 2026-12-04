@@ -1,0 +1,33 @@
+class Solution {
+  public:
+    bool dfsHasCycle(int node,int parent,vector<vector<int>>& adj,vector<bool>& visited,vector<bool>&st){
+        visited[node]=true;
+        st[node]=true;
+        for(int n:adj[node]){
+            if(!visited[n]){
+              if(dfsHasCycle(n,node,adj,visited,st)){
+                  return true;
+              }
+            }
+            else if(st[n]){
+                return true;
+            }
+        }
+        st[node]=false;
+        return false;
+    }
+    bool isCyclic(vector<vector<int>>& adj) {
+        // code here
+        int N=adj.size();
+        vector<bool>visited(N,false);
+        vector<bool>st(N,false);
+        for(int i=0;i<N;i++){
+            if(!visited[i]){
+                if(dfsHasCycle(i,-1,adj,visited,st)){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+};
